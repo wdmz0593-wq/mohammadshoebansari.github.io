@@ -1,0 +1,16 @@
+# Experience, newest first.
+
+- role: "[Position title]"
+  organisation: "[Organisation]"
+  location: "[City, Country]"
+  period: "[Start – End]"
+  details: "[One or two lines describing responsibilities, projects or achievements.]"
+  placeholder: true
+
+# Example:
+# - role: Research Assistant
+#   organisation: Example Institute
+#   url: https://example.org
+#   location: Bengaluru, India
+#   period: 2021 – 2022
+#   details: Worked on ...

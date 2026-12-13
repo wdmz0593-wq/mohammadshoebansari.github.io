@@ -1,0 +1,20 @@
+{%- assign lim = include.limit | default: 10000 -%}
+<ul class="post-list">
+  {%- for post in include.posts limit: lim -%}
+  {%- capture cat_slugs -%}{% for c in post.categories %}{{ c | slugify }} {% endfor %}{%- endcapture %}
+  <li class="post-item" data-categories="{{ cat_slugs | strip }}">
+    <div class="post-item-meta">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
+      {%- if post.categories.size > 0 %}
+      <span class="post-item-cats">
+        {%- for c in post.categories %}<a class="tag" href="{{ '/blog/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor -%}
+      </span>
+      {%- endif %}
+    </div>
+    <h3 class="post-item-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    {%- unless include.excerpt == false %}
+    <p class="post-item-excerpt">{% if post.description and post.description != "" %}{{ post.description }}{% else %}{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 40 }}{% endif %}</p>
+    {%- endunless %}
+  </li>
+  {%- endfor %}
+</ul>

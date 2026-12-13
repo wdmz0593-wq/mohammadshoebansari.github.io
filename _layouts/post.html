@@ -1,0 +1,43 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | at_least: 1 -%}
+<article class="container page post" itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="page-header post-header">
+    <p class="eyebrow"><a href="{{ '/blog/' | relative_url }}">Research blog</a></p>
+    <h1 class="page-title" itemprop="headline">{{ page.title }}</h1>
+    {%- if page.subtitle %}<p class="lead">{{ page.subtitle }}</p>{% endif %}
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%-d %B %Y" }}</time>
+      {%- if page.last_modified_at %} · Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%-d %B %Y" }}</time>{% endif %}
+      · {{ minutes }} min read
+    </p>
+    {%- if page.categories.size > 0 or page.tags.size > 0 %}
+    <p class="post-tags">
+      {%- for c in page.categories %}<a class="tag" href="{{ '/blog/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a>{% endfor -%}
+      {%- for t in page.tags %}<span class="tag tag-muted">#{{ t }}</span>{% endfor -%}
+    </p>
+    {%- endif %}
+  </header>
+
+  <div class="prose" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  {%- if page.show_citation %}
+  <aside class="cite-box" aria-label="How to cite this post">
+    <h2>Cite this post</h2>
+    <p>{{ site.author.citation_name }} ({{ page.date | date: "%Y" }}). <em>{{ page.title }}</em>. Research blog, {{ page.date | date: "%-d %B %Y" }}. {{ page.url | absolute_url }}</p>
+  </aside>
+  {%- endif %}
+
+  <nav class="post-nav" aria-label="More posts">
+    {%- if page.previous %}
+    <a class="post-nav-link prev" href="{{ page.previous.url | relative_url }}"><span class="post-nav-label">← Older</span><span class="post-nav-title">{{ page.previous.title }}</span></a>
+    {%- else %}<span></span>{% endif %}
+    {%- if page.next %}
+    <a class="post-nav-link next" href="{{ page.next.url | relative_url }}"><span class="post-nav-label">Newer →</span><span class="post-nav-title">{{ page.next.title }}</span></a>
+    {%- endif %}
+  </nav>
+</article>

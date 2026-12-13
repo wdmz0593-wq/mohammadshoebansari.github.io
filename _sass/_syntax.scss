@@ -1,0 +1,14 @@
+// Rouge syntax highlighting, using theme variables (works in light and dark)
+.highlight {
+  color: var(--text);
+  .c, .ch, .cd, .cm, .cpf, .c1, .cs { color: var(--sx-comment); font-style: italic; }
+  .k, .kc, .kd, .kn, .kp, .kr, .kv, .ow { color: var(--sx-keyword); }
+  .kt { color: var(--sx-name); }
+  .s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss { color: var(--sx-string); }
+  .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: var(--sx-number); }
+  .nb, .bp, .nc, .nn, .no { color: var(--sx-name); }
+  .nf, .fm, .nd { color: var(--sx-func); }
+  .o, .p { color: var(--sx-op); }
+  .gd { color: #b31d28; } .gi { color: #22863a; }
+  .err { color: inherit; background: none; }
+}

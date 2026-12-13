@@ -1,0 +1,142 @@
+// Reusable components: prose, cards, chips, lists, blog, figures, etc.
+
+// ---------- Long-form text ----------
+.prose {
+  > * + * { margin-top: 1.1em; }
+  h2 { font-size: 1.6rem; margin: 2.4rem 0 .8rem; padding-top: .2rem; }
+  h3 { font-size: 1.25rem; margin: 1.9rem 0 .6rem; }
+  h4 { font-size: 1.05rem; margin: 1.5rem 0 .5rem; font-family: $font-sans; }
+  p, ul, ol, dl, blockquote, table, pre, figure { margin-top: 0; margin-bottom: 1.1em; }
+  ul, ol { padding-left: 1.4rem; }
+  li + li { margin-top: .3em; }
+  blockquote {
+    margin-left: 0; padding: .2rem 0 .2rem 1.25rem; border-left: 3px solid var(--accent);
+    color: var(--text-soft); font-family: $font-serif; font-size: 1.08rem;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; display: block; overflow-x: auto; }
+  th, td { padding: .55rem .75rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  thead th { border-bottom: 2px solid var(--text-soft); font-weight: 600; white-space: nowrap; }
+  code { font-family: $font-mono; font-size: .88em; background: var(--code-bg); padding: .12em .35em; border-radius: 4px; }
+  pre code { background: none; padding: 0; font-size: .86rem; }
+  .footnotes { font-size: .9rem; color: var(--text-soft); border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 2.5rem; }
+  mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; padding: .25rem 0; }
+}
+
+// kramdown block attributes:  {: .note}  {: .warning}  {: .references}
+.note, .warning {
+  padding: .9rem 1.1rem; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--accent-soft); border-left: 4px solid var(--accent); font-size: .97rem;
+}
+.warning { background: var(--placeholder-bg); border-left-color: var(--placeholder-border); }
+.references, ol.references { font-size: .93rem; color: var(--text-soft); li { padding-left: .2rem; } }
+.references li { overflow-wrap: anywhere; }
+
+// ---------- Placeholders ----------
+.placeholder, .chip-placeholder, .placeholder-inline {
+  background: var(--placeholder-bg); color: var(--placeholder-text);
+  border: 1px dashed var(--placeholder-border); border-radius: 4px;
+  padding: .05em .4em; font-size: .9em;
+}
+.placeholder-inline { border-style: dashed; }
+.hide-placeholders .placeholder, .hide-placeholders .placeholder-inline { display: none; }
+
+// ---------- Chips & tags ----------
+.profile-links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .45rem; padding: .38rem .8rem;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--bg-elev);
+  color: var(--text-soft); text-decoration: none; font-size: .88rem; line-height: 1.2;
+}
+a.chip:hover { border-color: var(--accent); color: var(--accent); }
+.chip-placeholder { border-radius: 999px; padding: .38rem .8rem; font-size: .82rem; }
+
+.tag {
+  display: inline-block; font-size: .76rem; font-weight: 600; letter-spacing: .02em;
+  padding: .12rem .55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+  text-decoration: none; margin: 0 .3rem .3rem 0;
+  &:hover { color: var(--accent-strong); }
+}
+.tag-muted { background: var(--bg-soft); color: var(--muted); font-weight: 500; }
+.badge {
+  display: inline-block; font-family: $font-sans; font-size: .72rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .05em; padding: .08rem .45rem; border-radius: 4px; background: var(--bg-soft); color: var(--text-soft);
+  vertical-align: .1em;
+}
+
+.text-link {
+  font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; font-size: .95rem;
+  .icon-arrow { transition: transform .15s ease; }
+  &:hover .icon-arrow { transform: translateX(3px); }
+}
+
+// ---------- Cards ----------
+.card {
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1.5rem 1.6rem; box-shadow: var(--shadow);
+}
+.card-title { font-size: 1.15rem; margin: 0 0 .9rem; }
+.interest-list { list-style: none; margin: 0; padding: 0; }
+.interest-list li {
+  padding: .5rem 0 .5rem 1.1rem; border-bottom: 1px solid var(--border); position: relative; font-size: .95rem;
+  &:last-child { border-bottom: 0; }
+  &::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: .42rem; height: .42rem; border-radius: 50%; background: var(--accent); opacity: .75; }
+}
+.interest-grid { list-style: none; padding: 0; display: grid; gap: .6rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.interest-grid li { margin: 0; padding: .7rem .9rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); font-size: .95rem; }
+
+.phd-card { border-top: 4px solid var(--accent); }
+.phd-title { font-size: clamp(1.35rem, 3vw, 1.7rem); margin: .4rem 0 1rem; }
+.meta-list { margin: 0 0 1rem; display: grid; gap: .35rem; font-size: .94rem; }
+.meta-list div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .75rem; }
+.meta-list dt { color: var(--muted); font-weight: 600; }
+.meta-list dd { margin: 0; }
+
+.empty-state { color: var(--muted); font-style: italic; }
+
+// ---------- Timeline (education / experience) ----------
+.timeline { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.prose .timeline li + li { margin-top: 0; }
+.timeline-item {
+  display: grid; grid-template-columns: 1fr; gap: .15rem 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--border);
+  &:first-child { padding-top: .2rem; }
+}
+@media (min-width: $bp-md) { .timeline-item { grid-template-columns: 8.5rem 1fr; } }
+.timeline-period { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; padding-top: .15rem; }
+.timeline-body h3 { margin: 0 0 .15rem; font-size: 1.12rem; }
+.timeline-org { margin: 0 0 .35rem; color: var(--text-soft); font-size: .95rem; }
+.timeline-details { font-size: .95rem; color: var(--text-soft); p { margin: 0; } }
+.timeline-item.is-placeholder { opacity: .9; }
+
+// ---------- Publications & presentations ----------
+.pub-list, .pres-list { list-style: none; padding: 0; margin: 0 0 2rem; }
+.prose .pub-list li + li, .prose .pres-list li + li { margin-top: 0; }
+.pub, .pres { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+.pres { grid-template-columns: 7rem 1fr; }
+.pub-year, .pres-date { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; padding-top: .1rem; }
+.pub-body p, .pres-body p { margin: 0 0 .2rem; }
+.pub-title, .pres-title { font-weight: 600; a { text-decoration: none; } a:hover { text-decoration: underline; } }
+.pub-authors, .pub-venue, .pres-event { font-size: .93rem; color: var(--text-soft); }
+.pub-links { font-size: .86rem; display: flex; gap: .9rem; flex-wrap: wrap; }
+.pub-links:empty { display: none; }
+.pub-note { font-size: .86rem; color: var(--muted); }
+
+// ---------- Resource table ----------
+.resource-table td:first-child { font-weight: 600; }
+.access { font-size: .8rem; white-space: nowrap; }
+
+// ---------- Contact ----------
+.contact-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
+@media (min-width: $bp-md) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+.contact-item { display: flex; gap: .9rem; align-items: flex-start; padding: 1.1rem 1.2rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev); }
+.contact-item .icon { font-size: 1.25rem; color: var(--accent); margin-top: .2rem; }
+.contact-item h2 { font-family: $font-sans; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 0 0 .2rem; }
+.contact-item p { margin: 0; overflow-wrap: anywhere; }
+.prose .contact-grid h2 { margin: 0 0 .2rem; font-size: .8rem; padding: 0; }
+
+// Components inside .prose
+.prose .interest-grid { padding-left: 0; }
+.prose .interest-grid li + li { margin-top: 0; }
+.prose .card { margin-bottom: 2rem; }
+.prose .card > :last-child { margin-bottom: 0; }
+.prose .phd-title { margin: .4rem 0 1rem; }
+.chip.chip-placeholder { background: var(--placeholder-bg); color: var(--placeholder-text); border: 1px dashed var(--placeholder-border); }

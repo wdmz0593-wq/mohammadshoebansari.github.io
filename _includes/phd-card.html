@@ -1,0 +1,29 @@
+{%- assign P = site.phd -%}
+{%- assign h = include.heading | default: "h2" -%}
+<section class="card phd-card" aria-label="Current PhD research">
+  <p class="eyebrow">Current PhD research</p>
+  <{{ h }} class="phd-title">{% if P.title and P.title != "" %}{{ P.title }}{% else %}{% include placeholder.html text="[PhD project title]" %}{% endif %}</{{ h }}>
+  <dl class="meta-list">
+    <div><dt>Institution</dt><dd><a href="{{ site.author.school_url }}">{{ site.author.school }}</a>, <a href="{{ site.author.institution_url }}">{{ site.author.institution }}</a></dd></div>
+    <div><dt>Programme</dt><dd><a href="{{ site.author.programme_url }}">{{ site.author.programme }}</a></dd></div>
+    {%- if P.supervisors and P.supervisors.size > 0 %}
+    <div><dt>Supervisors</dt><dd>{{ P.supervisors | join: " and " }}</dd></div>
+    {%- elsif site.show_placeholders %}
+    <div><dt>Supervisors</dt><dd>{% include placeholder.html text="[Supervisors]" %}</dd></div>
+    {%- endif %}
+    {%- if P.partner and P.partner != "" %}
+    <div><dt>Partner</dt><dd>{% if P.partner_url and P.partner_url != "" %}<a href="{{ P.partner_url }}">{{ P.partner }}</a>{% else %}{{ P.partner }}{% endif %}</dd></div>
+    {%- endif %}
+    {%- if P.start and P.start != "" %}
+    <div><dt>Started</dt><dd>{{ P.start }}</dd></div>
+    {%- endif %}
+  </dl>
+  {%- if P.summary and P.summary != "" %}
+  <p>{{ P.summary }}</p>
+  {%- else %}
+  <p>{% include placeholder.html text="[Project summary]" %}</p>
+  {%- endif %}
+  {%- if include.link %}
+  <a class="text-link" href="{{ '/research/' | relative_url }}">More about my research {% include icon.html name="arrow" %}</a>
+  {%- endif %}
+</section>

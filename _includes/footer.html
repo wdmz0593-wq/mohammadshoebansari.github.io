@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-id">
+      <p class="footer-name">{{ site.author.name }}</p>
+      <p>{{ site.author.title }} · <a href="{{ site.author.school_url }}">{{ site.author.school }}</a>, <a href="{{ site.author.institution_url }}">{{ site.author.institution }}</a></p>
+    </div>
+    <div class="footer-links">
+      {% include profile-links.html compact=true %}
+      <a class="icon-link" href="{{ '/feed.xml' | relative_url }}" title="RSS feed of blog posts">{% include icon.html name="rss" %}<span class="sr-only">RSS feed</span></a>
+    </div>
+  </div>
+  <div class="container footer-meta">
+    <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}. Opinions on this site are my own. Built with <a href="https://jekyllrb.com/">Jekyll</a> and hosted on <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+  </div>
+</footer>

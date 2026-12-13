@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Profile photo placeholder">
+  <rect width="240" height="240" fill="#e3eff2"/>
+  <circle cx="120" cy="96" r="42" fill="#9fc3ce"/>
+  <path d="M38 240c6-52 40-82 82-82s76 30 82 82z" fill="#9fc3ce"/>
+  <text x="120" y="200" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#0b5d75" letter-spacing="1">ADD PHOTO</text>
+</svg>

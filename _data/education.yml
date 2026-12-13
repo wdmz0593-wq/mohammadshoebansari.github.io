@@ -1,0 +1,26 @@
+# Education, newest first.
+
+- degree: PhD, School of Geography
+  institution: University of Leeds
+  url: https://environment.leeds.ac.uk/geography
+  location: Leeds, United Kingdom
+  period: 2026 – present
+  details: >-
+    UNRISK Centre for Doctoral Training (2026 cohort).
+    Thesis: *Climate Change and Uncertainty in Catastrophe Modelling: Aligning UK Flood Risk Perceptions with Reality*.
+    Supervisors: Joseph Holden and Erica Thompson. Partner: Flood Re.
+
+- degree: "[Previous degree, subject]"
+  institution: "[Institution]"
+  location: "[City, Country]"
+  period: "[Year]"
+  details: "[Dissertation title or other details]"
+  placeholder: true
+
+# Example:
+# - degree: MSc, Subject
+#   institution: University name
+#   url: https://example.ac.uk
+#   location: City, Country
+#   period: 2020 – 2021
+#   details: Dissertation on ...

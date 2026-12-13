@@ -1,0 +1,105 @@
+title: Mohammad Shoeb Ansari
+tagline: Flood Risk and Catastrophe Modelling
+description: >-
+  Personal academic website and research blog of Mohammad Shoeb Ansari,
+  PhD Researcher in flood risk and catastrophe modelling at the
+  School of Geography, University of Leeds (UNRISK CDT).
+lang: en-GB
+timezone: Europe/London
+
+# Site address (set baseurl to "" if served from a domain root)
+url: "https://wdmz0593-wq.github.io"
+baseurl: "/mohammadshoebansari.github.io"
+
+# Show placeholders for missing information
+show_placeholders: true
+
+# Profile
+author:
+  name: Mohammad Shoeb Ansari
+  citation_name: "Ansari, M. S."
+  title: PhD Researcher
+  institution: University of Leeds
+  institution_url: https://www.leeds.ac.uk/
+  school: School of Geography
+  school_url: https://environment.leeds.ac.uk/geography
+  programme: UNRISK Centre for Doctoral Training
+  programme_short: UNRISK CDT
+  programme_url: https://unrisk-cdt.ac.uk/
+  area: Flood Risk and Catastrophe Modelling
+  photo: /assets/images/profile-placeholder.svg
+  cv: ""
+  email: "wdmz0593@leeds.ac.uk"
+  address:
+    - School of Geography
+    - University of Leeds
+    - Leeds LS2 9JT
+    - United Kingdom
+  office: ""
+  links:
+    github: https://github.com/wdmz0593-wq
+    linkedin: https://www.linkedin.com/in/shoeb-a-193813137/
+    orcid: ""
+    google_scholar: ""
+    researchgate: ""
+
+# PhD project
+phd:
+  title: "Climate Change and Uncertainty in Catastrophe Modelling: Aligning UK Flood Risk Perceptions with Reality"
+  supervisors:
+    - Joseph Holden
+    - Erica Thompson
+  partner: Flood Re
+  partner_url: https://www.floodre.co.uk/
+  start: "2026"
+  summary: >-
+    My PhD investigates the effect of climate change on UK flood risk and insured losses. It explores the uncertainties within flood catastrophe models through mathematical modelling and engagement with stakeholders, with the aim of supporting affordable flood insurance for UK households.
+
+# Build
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  math_engine: mathjax
+  syntax_highlighter: rouge
+  auto_ids: true
+  footnote_backlink: "↩"
+
+sass:
+  style: compressed
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+include:
+  - _pages
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
+  - node_modules
+  - scripts
+
+defaults:
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:year/:month/:title/
+      math: true
+      show_citation: true

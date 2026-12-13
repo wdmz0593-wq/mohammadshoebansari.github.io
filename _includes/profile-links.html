@@ -1,0 +1,28 @@
+{%- assign L = site.author.links -%}
+{%- capture items -%}
+email|Email|{% if site.author.email != "" and site.author.email %}mailto:{{ site.author.email }}{% endif %}
+github|GitHub|{{ L.github }}
+linkedin|LinkedIn|{{ L.linkedin }}
+orcid|ORCID|{{ L.orcid }}
+scholar|Google Scholar|{{ L.google_scholar }}
+researchgate|ResearchGate|{{ L.researchgate }}
+{%- endcapture -%}
+{%- assign rows = items | strip | newline_to_br | split: "<br />" -%}
+{%- if include.compact -%}
+  {%- for row in rows -%}{%- assign f = row | strip | split: "|" -%}{%- assign icon_name = f[0] -%}{%- if f[2] -%}
+  <a class="icon-link" href="{{ f[2] }}" title="{{ f[1] }}"{% unless f[0] == "email" %} rel="me noopener"{% endunless %}>{% include icon.html name=icon_name %}<span class="sr-only">{{ f[1] }}</span></a>
+  {%- endif -%}{%- endfor -%}
+{%- else -%}
+<ul class="profile-links">
+  {%- for row in rows -%}{%- assign f = row | strip | split: "|" -%}{%- assign icon_name = f[0] -%}
+  {%- if f[2] %}
+  <li><a class="chip" href="{{ f[2] }}"{% unless f[0] == "email" %} rel="me noopener"{% endunless %}>{% include icon.html name=icon_name %}<span>{{ f[1] }}</span></a></li>
+  {%- elsif site.show_placeholders %}
+  <li><span class="chip chip-placeholder" >{% include icon.html name=icon_name %}<span>{{ f[1] }} [to be added]</span></span></li>
+  {%- endif -%}
+  {%- endfor -%}
+  {%- if site.author.cv and site.author.cv != "" %}
+  <li><a class="chip" href="{{ site.author.cv | relative_url }}">{% include icon.html name="cv" %}<span>CV (PDF)</span></a></li>
+  {%- endif %}
+</ul>
+{%- endif -%}

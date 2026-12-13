@@ -1,0 +1,21 @@
+# Publications, newest first.
+# type: journal | paper | conference
+#
+# - type: journal
+#   title: "Title of the article"
+#   year: 2027
+#   venue: "Journal of Hydrology"
+#   issue: ""
+#   doi: "10.xxxx/xxxxx"
+#   url: ""
+#   pdf: ""
+#   code: ""
+#   data: ""
+#   status: ""
+#   note: ""
+#
+# - type: conference
+#   title: "Title of the abstract"
+#   year: 2027
+#   venue: "EGU General Assembly 2027, Vienna, Austria"
+#   status: ""

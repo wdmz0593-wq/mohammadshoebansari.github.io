@@ -1,0 +1,70 @@
+// Blog index, post pages, figures, code
+
+.post-list { list-style: none; padding: 0; margin: 0; }
+.prose .post-list li + li { margin-top: 0; }
+.post-item { padding: 1.3rem 0; border-bottom: 1px solid var(--border); }
+.post-item[hidden] { display: none; }
+.post-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; font-size: .85rem; color: var(--muted); }
+.post-item-meta .tag { margin: 0 .3rem 0 0; }
+.post-item-title { font-size: 1.3rem; margin: .35rem 0 .35rem; a { color: var(--text); text-decoration: none; } a:hover { color: var(--accent); } }
+.post-item-excerpt { margin: 0; color: var(--text-soft); font-size: .97rem; }
+
+.filter-bar { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; }
+.filter-btn {
+  font: inherit; font-size: .85rem; cursor: pointer; padding: .32rem .85rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-soft);
+  &:hover { border-color: var(--accent); color: var(--accent); }
+  &[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+}
+[data-theme="dark"] .filter-btn[aria-pressed="true"] { color: #0b1215; }
+.blog-subnav { display: flex; gap: 1.25rem; font-size: .93rem; margin-bottom: 1.5rem; }
+
+.archive-year { font-size: 1.35rem; margin: 2rem 0 .25rem; }
+.archive-list { list-style: none; padding: 0; margin: 0; }
+.prose .archive-list li + li { margin-top: 0; }
+.archive-list li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+.archive-list time { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.archive-list a { text-decoration: none; }
+.archive-list a:hover { text-decoration: underline; }
+.category-index { display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: 1rem; }
+.count { color: var(--muted); font-weight: 400; font-size: .9em; }
+
+// ---------- Post ----------
+.post-meta { color: var(--muted); font-size: .92rem; margin: .75rem 0 .5rem; }
+.post-tags { margin: 0; }
+.post .prose { font-size: 1.07rem; }
+.post .prose p, .post .prose li { hyphens: auto; }
+
+.cite-box {
+  margin: 3rem 0 2rem; padding: 1.1rem 1.25rem; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--border);
+  font-size: .9rem; color: var(--text-soft);
+  h2 { font-family: $font-sans; font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 .4rem; color: var(--muted); }
+  p { margin: 0; overflow-wrap: anywhere; }
+}
+
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.25rem; }
+.post-nav-link { text-decoration: none; display: flex; flex-direction: column; gap: .2rem; }
+.post-nav-link.next { text-align: right; grid-column: 2; }
+.post-nav-label { font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.post-nav-title { font-family: $font-serif; font-weight: 600; }
+
+// ---------- Figures ----------
+.figure { margin: 2rem 0; text-align: center; }
+.figure img { border-radius: 6px; border: 1px solid var(--border); background: #fff; }
+.figure-link { display: inline-block; }
+.figure figcaption { font-size: .9rem; color: var(--text-soft); margin-top: .6rem; text-align: left; line-height: 1.5; }
+.figure-number { font-weight: 700; color: var(--text); }
+
+// ---------- Code blocks ----------
+div.highlighter-rouge, figure.highlight { position: relative; margin: 1.5rem 0; }
+.highlight pre, pre.highlight {
+  background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1rem 1.1rem; overflow-x: auto; line-height: 1.55; margin: 0;
+}
+.copy-btn {
+  position: absolute; top: .5rem; right: .5rem; font: inherit; font-size: .72rem; cursor: pointer;
+  padding: .2rem .55rem; border-radius: 5px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--muted);
+  opacity: 0; transition: opacity .15s ease;
+}
+div.highlighter-rouge:hover .copy-btn, .copy-btn:focus { opacity: 1; }
+@media (hover: none) { .copy-btn { opacity: 1; } }

@@ -1,0 +1,16 @@
+<ol class="timeline">
+  {%- for e in include.data -%}
+  {%- if e.placeholder and site.show_placeholders != true -%}{%- continue -%}{%- endif %}
+  <li class="timeline-item{% if e.placeholder %} is-placeholder{% endif %}">
+    <div class="timeline-period">{{ e.period | replace: "[", '<span class="placeholder-inline">[' | replace: "]", ']</span>' }}</div>
+    <div class="timeline-body">
+      <h3>{% if include.kind == "education" %}{{ e.degree }}{% else %}{{ e.role }}{% endif %}</h3>
+      {%- assign org = e.institution | default: e.organisation %}
+      <p class="timeline-org">{% if e.url %}<a href="{{ e.url }}">{{ org }}</a>{% else %}{{ org }}{% endif %}{% if e.location %} · {{ e.location }}{% endif %}</p>
+      {%- if e.details %}
+      <div class="timeline-details">{{ e.details | markdownify | replace: "[", '<span class="placeholder-inline">[' | replace: "]", ']</span>' }}</div>
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

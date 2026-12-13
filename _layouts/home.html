@@ -1,0 +1,53 @@
+---
+layout: default
+---
+<div class="container home">
+
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero-photo">
+      <img src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="220" height="220">
+    </div>
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.author.title }}</p>
+      <h1 id="hero-name" class="hero-name">{{ site.author.name }}</h1>
+      <p class="hero-affiliation">
+        <a href="{{ site.author.school_url }}">{{ site.author.school }}</a>, <a href="{{ site.author.institution_url }}">{{ site.author.institution }}</a><br>
+        <a href="{{ site.author.programme_url }}">{{ site.author.programme }}</a>
+      </p>
+      <p class="hero-area">{{ site.author.area }}</p>
+      {% include profile-links.html %}
+    </div>
+  </section>
+
+  <div class="home-grid">
+    <section class="home-bio prose" aria-label="Biography">
+      {{ content }}
+    </section>
+
+    <aside class="home-side">
+      <section class="card">
+        <h2 class="card-title">Research interests</h2>
+        <ul class="interest-list">
+          {%- for i in site.data.interests %}
+          <li>{{ i }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  {% include phd-card.html heading="h2" link=true %}
+
+  <section class="home-posts" aria-labelledby="latest-heading">
+    <div class="section-head">
+      <h2 id="latest-heading">Latest from the blog</h2>
+      <a class="text-link" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
+    </div>
+    {%- if site.posts.size > 0 %}
+      {% include post-list.html posts=site.posts limit=3 %}
+    {%- else %}
+      <p class="empty-state">No posts yet.</p>
+    {%- endif %}
+  </section>
+
+</div>

@@ -1,0 +1,25 @@
+{%- assign items = "" | split: "" -%}
+{%- if site.data.presentations -%}{%- assign items = site.data.presentations | where: "type", include.type -%}{%- endif -%}
+{%- capture me -%}<strong>{{ site.author.citation_name }}</strong>{%- endcapture -%}
+{%- if items.size > 0 %}
+<ul class="pres-list">
+  {%- for p in items %}
+  <li class="pres">
+    <div class="pres-date">{{ p.date }}</div>
+    <div class="pres-body">
+      <p class="pres-title">{% if p.url and p.url != "" %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}{% if p.invited %} <span class="badge">Invited</span>{% endif %}</p>
+      {%- if p.authors and p.authors != "" %}<p class="pub-authors">{{ p.authors | replace: site.author.citation_name, me }}</p>{% endif %}
+      <p class="pres-event">{{ p.event }}{% if p.location and p.location != "" %} · {{ p.location }}{% endif %}</p>
+      <p class="pub-links">
+        {%- if p.slides and p.slides != "" %}<a href="{{ p.slides | relative_url }}">Slides</a>{% endif -%}
+        {%- if p.poster and p.poster != "" %}<a href="{{ p.poster | relative_url }}">Poster</a>{% endif -%}
+        {%- if p.video and p.video != "" %}<a href="{{ p.video }}">Video</a>{% endif -%}
+      </p>
+      {%- if p.note and p.note != "" %}<p class="pub-note">{{ p.note }}</p>{% endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty-state">{{ include.empty | default: "Nothing here yet." }}</p>
+{%- endif -%}
